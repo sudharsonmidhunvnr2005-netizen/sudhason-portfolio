@@ -1,0 +1,1049 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>P.H.SUDHARSON | Designer</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI",
+          Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        min-height: 100vh;
+        color: #1e293b;
+        line-height: 1.5;
+      }
+
+      /* Main container */
+      .main-container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 30px 20px;
+        position: relative;
+      }
+
+      /* Portfolio content */
+      .portfolio-content {
+        background: rgba(255, 255, 255, 0.95);
+        backdrop-filter: blur(10px);
+        border-radius: 30px;
+        padding: 30px;
+        box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+      }
+
+      /* ===== ANIMATIONS ===== */
+      @keyframes float {
+        0%,
+        100% {
+          transform: translateY(0) rotate(0deg);
+        }
+        50% {
+          transform: translateY(-5px) rotate(2deg);
+        }
+      }
+
+      @keyframes pulse {
+        0%,
+        100% {
+          transform: scale(1);
+          box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4);
+        }
+        50% {
+          transform: scale(1.05);
+          box-shadow: 0 15px 35px rgba(102, 126, 234, 0.6);
+        }
+      }
+
+      @keyframes slideIn {
+        from {
+          opacity: 0;
+          transform: translateY(20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      @keyframes messagePop {
+        from {
+          opacity: 0;
+          transform: scale(0.8) translateY(10px);
+        }
+        to {
+          opacity: 1;
+          transform: scale(1) translateY(0);
+        }
+      }
+
+      /* Profile Section */
+      .profile-header {
+        display: flex;
+        gap: 25px;
+        align-items: center;
+        margin-bottom: 30px;
+        flex-wrap: wrap;
+      }
+
+      .profile-picture-container {
+        position: relative;
+        width: 120px;
+        height: 120px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, #667eea, #764ba2);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+        border: 3px solid white;
+        box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+        animation: float 6s ease-in-out infinite;
+      }
+
+      .profile-picture-container img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: none;
+      }
+
+      .profile-picture-container .default-avatar {
+        font-size: 50px;
+        color: white;
+        opacity: 0.9;
+      }
+
+      .profile-picture-container.has-image .default-avatar {
+        display: none;
+      }
+
+      .profile-picture-container.has-image img {
+        display: block;
+      }
+
+      .upload-profile-btn {
+        position: absolute;
+        bottom: 5px;
+        right: 5px;
+        background: white;
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        border: 2px solid white;
+        transition: all 0.3s;
+        color: #667eea;
+        font-size: 16px;
+      }
+
+      .upload-profile-btn:hover {
+        background: #667eea;
+        color: white;
+        transform: scale(1.1);
+      }
+
+      #profileUpload {
+        display: none;
+      }
+
+      .profile-info h1 {
+        font-size: 2.2rem;
+        font-weight: 700;
+        background: linear-gradient(135deg, #1e293b, #667eea);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        margin-bottom: 5px;
+      }
+
+      .profile-title {
+        font-size: 1.1rem;
+        color: #64748b;
+        margin-bottom: 10px;
+        border-left: 3px solid #667eea;
+        padding-left: 15px;
+      }
+
+      .profile-headline {
+        background: linear-gradient(90deg, #f1f5f9, transparent);
+        padding: 12px 20px;
+        border-radius: 10px;
+        color: #1e293b;
+        font-weight: 500;
+        border-left: 3px solid #667eea;
+      }
+
+      /* Section styles */
+      .section-title {
+        font-size: 1.3rem;
+        font-weight: 600;
+        color: #1e293b;
+        margin: 25px 0 15px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .section-title .icon {
+        width: 30px;
+        height: 30px;
+        background: linear-gradient(135deg, #667eea20, #764ba220);
+        border-radius: 8px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #667eea;
+      }
+
+      /* Project card */
+      .project-card {
+        background: #f8fafc;
+        border-radius: 15px;
+        padding: 20px;
+        border: 1px solid #e2e8f0;
+        transition: all 0.3s;
+        margin-bottom: 20px;
+      }
+
+      .project-card:hover {
+        transform: translateY(-3px);
+        border-color: #667eea;
+        box-shadow: 0 10px 30px rgba(102, 126, 234, 0.1);
+      }
+
+      .project-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 10px;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+
+      .project-title {
+        font-size: 1.1rem;
+        font-weight: 600;
+        color: #1e293b;
+      }
+
+      .project-role {
+        background: linear-gradient(135deg, #667eea20, #764ba220);
+        color: #667eea;
+        padding: 4px 12px;
+        border-radius: 30px;
+        font-size: 0.75rem;
+        font-weight: 600;
+      }
+
+      .tech-tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin: 15px 0;
+      }
+
+      .tech-tag {
+        background: white;
+        color: #475569;
+        padding: 4px 10px;
+        border-radius: 20px;
+        font-size: 0.75rem;
+        border: 1px solid #e2e8f0;
+        transition: all 0.2s;
+      }
+
+      .tech-tag:hover {
+        background: #667eea;
+        color: white;
+        border-color: #667eea;
+      }
+
+      /* Skills grid */
+      .skills-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 15px;
+        margin: 15px 0;
+      }
+
+      .skill-category {
+        background: #f8fafc;
+        border-radius: 12px;
+        padding: 15px;
+        border: 1px solid #e2e8f0;
+      }
+
+      .skill-category h3 {
+        font-size: 0.9rem;
+        color: #64748b;
+        text-transform: uppercase;
+        margin-bottom: 10px;
+      }
+
+      .skill-items {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+
+      .skill-item {
+        background: white;
+        color: #1e293b;
+        padding: 4px 10px;
+        border-radius: 20px;
+        font-size: 0.8rem;
+        border: 1px solid #e2e8f0;
+        transition: all 0.2s;
+      }
+
+      .skill-item:hover {
+        background: #1e293b;
+        color: white;
+      }
+
+      /* Contact cards */
+      .contact-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+        gap: 10px;
+        margin: 15px 0;
+      }
+
+      .contact-item {
+        background: #f8fafc;
+        border-radius: 10px;
+        padding: 12px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        border: 1px solid #e2e8f0;
+        transition: all 0.3s;
+      }
+
+      .contact-item:hover {
+        border-color: #667eea;
+        background: white;
+      }
+
+      .contact-icon {
+        width: 35px;
+        height: 35px;
+        background: linear-gradient(135deg, #667eea10, #764ba210);
+        border-radius: 8px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #667eea;
+      }
+
+      /* ===== CHAT ICON (SMALL & ATTRACTIVE) ===== */
+      .chat-icon-container {
+        position: fixed;
+        bottom: 30px;
+        right: 30px;
+        z-index: 1000;
+      }
+
+      .chat-icon {
+        width: 70px;
+        height: 70px;
+        background: linear-gradient(135deg, #667eea, #764ba2);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        box-shadow: 0 10px 30px rgba(102, 126, 234, 0.5);
+        animation: pulse 2s ease-in-out infinite;
+        transition: all 0.3s;
+        border: 3px solid white;
+        position: relative;
+      }
+
+      .chat-icon:hover {
+        transform: scale(1.1) rotate(5deg);
+        box-shadow: 0 15px 40px rgba(102, 126, 234, 0.7);
+      }
+
+      .chat-icon i {
+        font-size: 32px;
+        color: white;
+        font-style: normal;
+        filter: drop-shadow(0 2px 5px rgba(0, 0, 0, 0.2));
+      }
+
+      .chat-icon .notification-badge {
+        position: absolute;
+        top: -5px;
+        right: -5px;
+        background: #ff4757;
+        color: white;
+        width: 22px;
+        height: 22px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 12px;
+        font-weight: bold;
+        border: 2px solid white;
+        animation: pulse 1.5s ease-in-out infinite;
+      }
+
+      /* Chatbox popup */
+      .chat-popup {
+        position: fixed;
+        bottom: 120px;
+        right: 30px;
+        width: 350px;
+        background: white;
+        border-radius: 25px;
+        overflow: hidden;
+        box-shadow: 0 30px 60px rgba(0, 0, 0, 0.3);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        display: none;
+        z-index: 999;
+        animation: slideIn 0.3s ease;
+      }
+
+      .chat-popup.open {
+        display: block;
+      }
+
+      .chat-header {
+        background: linear-gradient(135deg, #667eea, #764ba2);
+        padding: 18px 20px;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        color: white;
+      }
+
+      .chat-avatar {
+        width: 40px;
+        height: 40px;
+        background: rgba(255, 255, 255, 0.2);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 22px;
+        backdrop-filter: blur(5px);
+        border: 2px solid rgba(255, 255, 255, 0.3);
+      }
+
+      .chat-header-info {
+        flex: 1;
+      }
+
+      .chat-header-info h3 {
+        font-size: 1rem;
+        font-weight: 600;
+        margin-bottom: 3px;
+      }
+
+      .chat-header-info p {
+        font-size: 0.75rem;
+        opacity: 0.9;
+        display: flex;
+        align-items: center;
+        gap: 5px;
+      }
+
+      .online-dot {
+        width: 8px;
+        height: 8px;
+        background: #4ade80;
+        border-radius: 50%;
+        display: inline-block;
+        animation: pulse 2s infinite;
+      }
+
+      .close-chat {
+        background: rgba(255, 255, 255, 0.2);
+        border: none;
+        color: white;
+        width: 30px;
+        height: 30px;
+        border-radius: 50%;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 18px;
+        transition: all 0.2s;
+      }
+
+      .close-chat:hover {
+        background: rgba(255, 255, 255, 0.3);
+        transform: scale(1.1);
+      }
+
+      .chat-messages {
+        height: 300px;
+        padding: 20px;
+        overflow-y: auto;
+        background: #f8fafc;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+
+      .message {
+        max-width: 85%;
+        padding: 10px 14px;
+        border-radius: 18px;
+        animation: messagePop 0.3s ease;
+        font-size: 0.9rem;
+        position: relative;
+      }
+
+      .message.bot {
+        background: white;
+        border: 1px solid #e2e8f0;
+        align-self: flex-start;
+        border-bottom-left-radius: 4px;
+      }
+
+      .message.user {
+        background: linear-gradient(135deg, #667eea, #764ba2);
+        color: white;
+        align-self: flex-end;
+        border-bottom-right-radius: 4px;
+      }
+
+      .suggestions {
+        padding: 15px 20px;
+        background: white;
+        border-top: 1px solid #e2e8f0;
+      }
+
+      .suggestions p {
+        font-size: 0.75rem;
+        color: #64748b;
+        margin-bottom: 10px;
+      }
+
+      .suggestion-chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+
+      .chip {
+        background: #f1f5f9;
+        border: 1px solid #e2e8f0;
+        color: #1e293b;
+        padding: 6px 12px;
+        border-radius: 30px;
+        font-size: 0.75rem;
+        cursor: pointer;
+        transition: all 0.2s;
+        font-weight: 500;
+      }
+
+      .chip:hover {
+        background: linear-gradient(135deg, #667eea, #764ba2);
+        color: white;
+        border-color: transparent;
+        transform: translateY(-2px);
+      }
+
+      .chat-input-area {
+        padding: 15px 20px 20px;
+        background: white;
+        display: flex;
+        gap: 10px;
+        border-top: 1px solid #e2e8f0;
+      }
+
+      .chat-input-area input {
+        flex: 1;
+        padding: 10px 15px;
+        border: 2px solid #e2e8f0;
+        border-radius: 30px;
+        outline: none;
+        font-size: 0.85rem;
+      }
+
+      .chat-input-area input:focus {
+        border-color: #667eea;
+      }
+
+      .chat-input-area button {
+        background: linear-gradient(135deg, #667eea, #764ba2);
+        color: white;
+        border: none;
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        cursor: pointer;
+        transition: all 0.2s;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 18px;
+      }
+
+      .chat-input-area button:hover {
+        transform: scale(1.1) rotate(90deg);
+      }
+
+      .typing-indicator {
+        display: flex;
+        gap: 5px;
+        padding: 8px 12px;
+        background: white;
+        border: 1px solid #e2e8f0;
+        border-radius: 18px;
+        border-bottom-left-radius: 4px;
+        width: fit-content;
+      }
+
+      .typing-indicator span {
+        width: 5px;
+        height: 5px;
+        background: #94a3b8;
+        border-radius: 50%;
+        animation: bounce 1.4s infinite;
+      }
+
+      @keyframes bounce {
+        0%,
+        60%,
+        100% {
+          transform: translateY(0);
+        }
+        30% {
+          transform: translateY(-6px);
+        }
+      }
+
+      /* Footer */
+      .footer {
+        text-align: center;
+        color: white;
+        padding: 20px;
+        margin-top: 20px;
+      }
+
+      /* Responsive */
+      @media (max-width: 768px) {
+        .profile-header {
+          flex-direction: column;
+          text-align: center;
+        }
+
+        .profile-title {
+          text-align: left;
+        }
+
+        .chat-popup {
+          width: 300px;
+          right: 15px;
+          bottom: 100px;
+        }
+
+        .chat-icon {
+          width: 60px;
+          height: 60px;
+        }
+
+        .chat-icon i {
+          font-size: 28px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="main-container">
+      <!-- Portfolio Content -->
+      <div class="portfolio-content">
+        <!-- Profile Section -->
+        <div class="profile-header">
+          <div class="profile-picture-container" id="profileContainer">
+            <div class="default-avatar">👤</div>
+            <img id="profileImage" src="" alt="Profile Picture" />
+            <label
+              for="profileUpload"
+              class="upload-profile-btn"
+              title="Upload photo"
+              >📷</label
+            >
+            <input type="file" id="profileUpload" accept="image/*" />
+          </div>
+
+          <div class="profile-info">
+            <h1>P.H.SUDHARSON</h1>
+            <div class="profile-title">Designer</div>
+            <div class="profile-headline">
+              "Turning complexity into practicality"
+            </div>
+          </div>
+        </div>
+
+        <!-- Featured Project -->
+        <div class="section-title">
+          <span class="icon">📋</span>
+          Featured Project
+        </div>
+
+        <div class="project-card">
+          <div class="project-header">
+            <div class="project-title">Engineering parts creation</div>
+            <div class="project-role">solo designer</div>
+          </div>
+
+          <div class="tech-tags">
+            <span class="tech-tag">catia</span>
+            <span class="tech-tag">solidworks</span>
+            <span class="tech-tag">creo</span>
+          </div>
+
+          <p style="color: #475569; margin-bottom: 15px; font-size: 0.95rem">
+            Innovated a workable and manufacturable design of a mechanical
+            component for an aircraft. It was authorized and reviewed by top
+            design forms.
+          </p>
+        </div>
+
+        <!-- Skills -->
+        <div class="section-title">
+          <span class="icon">⚡</span>
+          Skills
+        </div>
+
+        <div class="skills-grid">
+          <div class="skill-category">
+            <h3>Technical</h3>
+            <div class="skill-items">
+              <span class="skill-item">Product development</span>
+              <span class="skill-item">Matlab simulation</span>
+              <span class="skill-item">Python</span>
+              <span class="skill-item">AI tool development</span>
+              <span class="skill-item">API design</span>
+            </div>
+          </div>
+
+          <div class="skill-category">
+            <h3>Professional</h3>
+            <div class="skill-items">
+              <span class="skill-item">Good fluency in English and Hindi</span>
+              <span class="skill-item">team worker</span>
+              <span class="skill-item">creative problem solver</span>
+            </div>
+          </div>
+
+          <div class="skill-category">
+            <h3>Tools</h3>
+            <div class="skill-items">
+              <span class="skill-item">git</span>
+              <span class="skill-item">creo</span>
+              <span class="skill-item">autodesk inventor</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- About -->
+        <div class="section-title">
+          <span class="icon">👨‍💻</span>
+          About
+        </div>
+
+        <div
+          style="
+            background: #f8fafc;
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+          "
+        >
+          <p style="margin-bottom: 10px; color: #334155">
+            My passion for Design started in my 2nd year of degree. I love
+            turning complex problems into practical solutions—it gives me a
+            sense of accomplishment and liveliness.
+          </p>
+          <p style="color: #667eea; font-weight: 500; font-style: italic">
+            "Looking for roles that value creativity and team spirit"
+          </p>
+        </div>
+
+        <!-- Contact -->
+        <div class="section-title">
+          <span class="icon">📬</span>
+          Contact
+        </div>
+
+        <div class="contact-grid">
+          <div class="contact-item">
+            <div class="contact-icon">📧</div>
+            <div>
+              <div style="font-size: 0.7rem; color: #64748b">Email</div>
+              <div style="font-weight: 500">
+                <a
+                  href="mailto:sudharsonmidhunvnr2005@gmail.com"
+                  style="color: #1e293b; text-decoration: none"
+                  >sudharsonmidhunvnr2005@gmail.com</a
+                >
+              </div>
+            </div>
+          </div>
+
+          <div class="contact-item">
+            <div class="contact-icon">📍</div>
+            <div>
+              <div style="font-size: 0.7rem; color: #64748b">Location</div>
+              <div style="font-weight: 500">Geographically Flexible</div>
+            </div>
+          </div>
+
+          <div class="contact-item">
+            <div class="contact-icon">🔗</div>
+            <div>
+              <div style="font-size: 0.7rem; color: #64748b">LinkedIn</div>
+              <div style="font-weight: 500">
+                <a
+                  href="https://www.linkedin.com/in/sudharson-p-h-0b86b83b1?utm_source=share_via&utm_content=profile&utm_medium=member_android"
+                  target="_blank"
+                  style="color: #1e293b; text-decoration: none"
+                  >View Profile</a
+                >
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Footer -->
+      <div class="footer">
+        <p>© 2025 P.H.SUDHARSON — Designer</p>
+      </div>
+    </div>
+
+    <!-- ===== CHAT ICON (SMALL & ATTRACTIVE) ===== -->
+    <div class="chat-icon-container">
+      <div class="chat-icon" id="chatIcon">
+        <i>💬</i>
+        <div class="notification-badge">1</div>
+      </div>
+    </div>
+
+    <!-- Chat Popup -->
+    <div class="chat-popup" id="chatPopup">
+      <div class="chat-header">
+        <div class="chat-avatar">🤖</div>
+        <div class="chat-header-info">
+          <h3>P.H.SUDHARSON's Assistant</h3>
+          <p><span class="online-dot"></span> Online - Ask me anything!</p>
+        </div>
+        <button class="close-chat" id="closeChat">✕</button>
+      </div>
+
+      <div class="chat-messages" id="chatMessages">
+        <div class="message bot">
+          👋 Hi! I'm here to tell you about P.H.SUDHARSON. What would you like
+          to know?
+        </div>
+      </div>
+
+      <div class="suggestions">
+        <p>Quick questions:</p>
+        <div class="suggestion-chips">
+          <span class="chip" data-question="skills">💻 Skills?</span>
+          <span class="chip" data-question="project">🔐 Project?</span>
+          <span class="chip" data-question="job">🎯 Job goals?</span>
+          <span class="chip" data-question="contact">📧 Contact?</span>
+          <span class="chip" data-question="about">👨‍💻 About?</span>
+        </div>
+      </div>
+
+      <div class="chat-input-area">
+        <input
+          type="text"
+          id="userInput"
+          placeholder="Type your message..."
+          autocomplete="off"
+        />
+        <button id="sendMessage">➤</button>
+      </div>
+    </div>
+
+    <script>
+      // Profile picture upload
+      const profileUpload = document.getElementById("profileUpload");
+      const profileContainer = document.getElementById("profileContainer");
+      const profileImage = document.getElementById("profileImage");
+
+      profileUpload.addEventListener("change", function (e) {
+        const file = e.target.files[0];
+        if (file) {
+          const reader = new FileReader();
+          reader.onload = function (e) {
+            profileImage.src = e.target.result;
+            profileContainer.classList.add("has-image");
+          };
+          reader.readAsDataURL(file);
+        }
+      });
+
+      // Chat functionality
+      const chatIcon = document.getElementById("chatIcon");
+      const chatPopup = document.getElementById("chatPopup");
+      const closeChat = document.getElementById("closeChat");
+      const chatMessages = document.getElementById("chatMessages");
+      const userInput = document.getElementById("userInput");
+      const sendButton = document.getElementById("sendMessage");
+      const chips = document.querySelectorAll(".chip");
+      const notificationBadge = document.querySelector(".notification-badge");
+
+      // Open chat when icon is clicked
+      chatIcon.addEventListener("click", () => {
+        chatPopup.classList.add("open");
+        chatIcon.style.display = "none"; // Hide icon when chat is open
+      });
+
+      // Close chat
+      closeChat.addEventListener("click", () => {
+        chatPopup.classList.remove("open");
+        chatIcon.style.display = "flex"; // Show icon again
+      });
+
+      // Click outside to close (optional)
+      document.addEventListener("click", (e) => {
+        if (
+          !chatPopup.contains(e.target) &&
+          !chatIcon.contains(e.target) &&
+          chatPopup.classList.contains("open")
+        ) {
+          chatPopup.classList.remove("open");
+          chatIcon.style.display = "flex";
+        }
+      });
+
+      const knowledgeBase = {
+        skills:
+          "P.H.SUDHARSON is a Designer expert in Product development, Matlab simulation, Python, AI tool development, and API design. He's fluent in English and Hindi and a creative problem solver!",
+        project:
+          "He created an innovative engineering part design for aircraft components using catia, solidworks, and creo. The design was authorized and reviewed by top design forms.",
+        job: "He seeks roles requiring creativity and team spirit. Open to challenging opportunities!",
+        contact:
+          "Email: sudharsonmidhunvnr2005@gmail.com. LinkedIn: https://www.linkedin.com/in/sudharson-p-h-0b86b83b1",
+        about:
+          "His passion for Design started in 2nd year of degree. He loves turning complex problems into practical solutions.",
+        default:
+          "Ask about his skills, project, job preferences, or contact info!",
+      };
+
+      function addMessage(text, sender) {
+        const messageDiv = document.createElement("div");
+        messageDiv.classList.add("message", sender);
+        messageDiv.textContent = text;
+        chatMessages.appendChild(messageDiv);
+        chatMessages.scrollTop = chatMessages.scrollHeight;
+      }
+
+      function showTypingIndicator() {
+        const indicator = document.createElement("div");
+        indicator.classList.add("typing-indicator");
+        indicator.id = "typingIndicator";
+        indicator.innerHTML = "<span></span><span></span><span></span>";
+        chatMessages.appendChild(indicator);
+        chatMessages.scrollTop = chatMessages.scrollHeight;
+      }
+
+      function removeTypingIndicator() {
+        const indicator = document.getElementById("typingIndicator");
+        if (indicator) indicator.remove();
+      }
+
+      function getBotResponse(message) {
+        message = message.toLowerCase();
+        if (message.includes("skill")) return knowledgeBase.skills;
+        if (
+          message.includes("project") ||
+          message.includes("engineering") ||
+          message.includes("parts")
+        )
+          return knowledgeBase.project;
+        if (message.includes("job") || message.includes("role"))
+          return knowledgeBase.job;
+        if (
+          message.includes("contact") ||
+          message.includes("email") ||
+          message.includes("linkedin")
+        )
+          return knowledgeBase.contact;
+        if (message.includes("about") || message.includes("story"))
+          return knowledgeBase.about;
+        return knowledgeBase.default;
+      }
+
+      function handleSendMessage() {
+        const message = userInput.value.trim();
+        if (!message) return;
+
+        addMessage(message, "user");
+        userInput.value = "";
+
+        showTypingIndicator();
+
+        setTimeout(() => {
+          removeTypingIndicator();
+          const response = getBotResponse(message);
+          addMessage(response, "bot");
+        }, 1000);
+      }
+
+      sendButton.addEventListener("click", handleSendMessage);
+
+      userInput.addEventListener("keypress", (e) => {
+        if (e.key === "Enter") handleSendMessage();
+      });
+
+      chips.forEach((chip) => {
+        chip.addEventListener("click", () => {
+          const question = chip.dataset.question;
+          let message = "";
+          switch (question) {
+            case "skills":
+              message = "What are your skills?";
+              break;
+            case "project":
+              message = "Tell me about your project";
+              break;
+            case "job":
+              message = "What job are you looking for?";
+              break;
+            case "contact":
+              message = "How to contact?";
+              break;
+            case "about":
+              message = "Tell me about yourself";
+              break;
+          }
+          userInput.value = message;
+          handleSendMessage();
+        });
+      });
+
+      // Remove notification badge when chat is opened for first time
+      chatIcon.addEventListener(
+        "click",
+        () => {
+          notificationBadge.style.display = "none";
+        },
+        { once: true }
+      );
+    </script>
+  </body>
+</html>
